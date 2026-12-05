@@ -1,6 +1,6 @@
 {
-  "version": "v6.1.0",
-  "versionCode": "060100",
+  "version": "v6.1.1",
+  "versionCode": "060101",
   "zipUrl": "https://github.com/symbuzzer/livebootmodule/releases/latest/download/livebootmodule.zip",
   "changelog": "https://raw.githubusercontent.com/symbuzzer/livebootmodule/main/CHANGELOG.md"
 }

@@ -1,6 +1,12 @@
 To support this project: [Patreon](https://avalibeyaz.com/patreon)
 --------------
 
+## v6.1.1
+- Logcat colours are enabled by default (`colors` instead of `logcatnocolors`),
+  with all levels shown (`logcatlevels=VDIWEFS`) and the main+system buffers
+- Optional override config: if `/data/cache/liveboot.conf` exists it is used
+  instead of the module's config, so colours/lines/buffers can be changed
+  without reinstalling the module
 ## v6.1.0
 - Added Android 17 support
 - Fixed a crash on HyperOS/MIUI based Android 16/17 ROMs where resolving the

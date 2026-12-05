@@ -18,10 +18,10 @@ ui_print "- Generating config file"
 
 cat > "$MODPATH/config" <<EOF
 dark
-logcatlevels=WEFS
-logcatbuffers=C
+logcatlevels=VDIWEFS
+logcatbuffers=MS
 logcatformat=brief
-logcatnocolors
+colors
 dmesg=0--1
 lines=80
 wordwrap
