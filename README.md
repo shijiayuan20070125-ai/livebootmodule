@@ -11,6 +11,21 @@ Preview: https://www.youtube.com/watch?v=N0tqzVWxpJk
 
 It has been successfully tested on many Android 17, 16, 15, 14, 13 and 12 based ROMs. Should work all rooted devices via Magisk, KernelSU and APatch.
 
+## Logs / privacy
+
+Nothing is written to storage by default: the verbose log only exists on screen.
+The module does not save logcat, and the loader does not keep a log file.
+
+For troubleshooting, create an empty file and reboot (or press the action button):
+
+```sh
+touch /data/local/tmp/liveboot.debug
+```
+
+That re-enables `/data/cache/liveboot.loader.log` and
+`/data/cache/liveboot.crash.log`; delete the marker to go back to no logging.
+Logs left behind by older versions are removed automatically at boot.
+
 ## Test without rebooting
 
 KernelSU / APatch users can press the module **action** button: it runs the

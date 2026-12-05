@@ -1,6 +1,13 @@
 To support this project: [Patreon](https://avalibeyaz.com/patreon)
 --------------
 
+## v6.1.2
+- Nothing is written to storage by default: the module log, the crash-buffer
+  copy and the built-in diagnostic log are all disabled
+- The animation APK itself no longer writes its diagnostic log (both diag paths
+  are neutralised), so the only output is what you see on screen
+- Leftover logs from older versions are deleted at boot
+- To enable diagnostics: `touch /data/local/tmp/liveboot.debug`
 ## v6.1.1
 - Logcat colours are enabled by default (`colors` instead of `logcatnocolors`),
   with all levels shown (`logcatlevels=VDIWEFS`) and the main+system buffers

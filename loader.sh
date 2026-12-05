@@ -6,6 +6,10 @@
 # usage: loader.sh [boot|test]
 #   boot - normal boot animation mode (default)
 #   test - show the animation for a few seconds, no boot state needed
+#
+# Diagnostics are DISABLED by default: nothing is written to storage.
+# To enable them for troubleshooting:  touch /data/local/tmp/liveboot.debug
+# (then the loader log and the crash buffer go to /data/cache again)
 
 MODDIR="${0%/*}"
 MODE="$1"
@@ -14,21 +18,39 @@ case "$MODE" in
     *) MODE="boot" ;;
 esac
 
-LOG=/data/cache/liveboot.loader.log
-if ! : >> "$LOG" 2>/dev/null; then
+DEBUG=0
+if [ -f /data/local/tmp/liveboot.debug ]; then
+    DEBUG=1
+fi
+
+if [ "$DEBUG" = "1" ]; then
+    LOG=/data/cache/liveboot.loader.log
+    if ! : >> "$LOG" 2>/dev/null; then
+        LOG=/dev/null
+    fi
+else
     LOG=/dev/null
+    # Remove logs written by this module or by earlier versions.
+    # (The animation itself is built without disk logging.)
+    rm -f /data/cache/liveboot.loader.log 2>/dev/null
+    rm -f /data/cache/liveboot.crash.log 2>/dev/null
+    rm -f /data/cache/liveboot.diag.log 2>/dev/null
+    rm -f /data/cache/liveboot.log 2>/dev/null
+    rm -f /data/local/tmp/liveboot.diag.log 2>/dev/null
 fi
 exec >> "$LOG" 2>&1
 
-echo "=== loader start mode=$MODE script=$0 ==="
+echo "=== loader start mode=$MODE script=$0 debug=$DEBUG ==="
 echo "sdk=$(getprop ro.build.version.sdk) release=$(getprop ro.build.version.release)"
 
 # Optional override config, so settings can be changed without reinstalling the
 # module (the module directory itself is read-only for most tools):
-#   cp /sdcard/Download/liveboot.conf /data/cache/liveboot.conf
+#   cp /sdcard/Download/liveboot.conf /data/local/tmp/liveboot.conf
 CONFIG="$MODDIR/config"
 if [ -f /data/cache/liveboot.conf ]; then
     CONFIG=/data/cache/liveboot.conf
+elif [ -f /data/local/tmp/liveboot.conf ]; then
+    CONFIG=/data/local/tmp/liveboot.conf
 fi
 echo "config=$CONFIG"
 
@@ -68,15 +90,11 @@ LIBPATH="/system/lib64:/system/lib64/drm:/system/lib64/hwasan:/vendor/lib64:/ven
 NO_ADDR_COMPAT_LAYOUT_FIXUP=1 ANDROID_ROOT=/system LD_LIBRARY_PATH="$LIBPATH" CLASSPATH="$MODDIR/liveboot.apk" "$MODDIR/libdaemonize.so" "$APPPROC" /system/bin --nice-name=eu.chainfire.liveboot:root eu.chainfire.liveboot.shell.Runner "$MODDIR/liveboot.apk" "$MODE" $(cat "$CONFIG")
 echo "launch returned rc=$?"
 
-# Report whether the daemonized animation process actually came up
-(
-    sleep 3
-    echo "running instance: $(ps -A 2>/dev/null | grep '[e]u.chainfire.liveboot' | head -n 1)"
-) &
-
-# Keep a copy of the crash buffer around for troubleshooting. The animation
-# itself writes /data/cache/liveboot.diag.log.
-if [ "$MODE" = "boot" ]; then
+if [ "$DEBUG" = "1" ]; then
+    (
+        sleep 3
+        echo "running instance: $(ps -A 2>/dev/null | grep '[e]u.chainfire.liveboot' | head -n 1)"
+    ) &
     (
         sleep 30
         /system/bin/logcat -d -b crash > /data/cache/liveboot.crash.log 2>&1
