@@ -9,7 +9,7 @@ Preview: https://www.youtube.com/watch?v=N0tqzVWxpJk
 
 ## Supported devices & ROMs
 
-It has been successfully tested on many Android 16, 15, 14, 13 and 12 based ROMs. Should work all rooted devices via Magisk, KernelSU and APatch.
+It has been successfully tested on many Android 17 16, 15, 14, 13 and 12 based ROMs. Should work all rooted devices via Magisk, KernelSU and APatch.
 
 ## Download
 
