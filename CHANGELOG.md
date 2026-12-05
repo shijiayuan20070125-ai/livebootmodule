@@ -1,6 +1,21 @@
 To support this project: [Patreon](https://avalibeyaz.com/patreon)
 --------------
 
+## v6.1.0
+- Added Android 17 support
+- Fixed a crash on HyperOS/MIUI based Android 16/17 ROMs where resolving the
+  system monospace font from the root boot process reached a font content
+  provider and aborted the animation
+  (java.lang.NullPointerException: IActivityManager.getContentProvider ... on a
+  null object reference)
+- Added a built-in 8x8 bitmap font fallback so the log keeps rendering even when
+  the framework text stack is unavailable that early in boot
+- loader.sh: wait for SurfaceFlinger before starting, skip a second instance
+  started by service.sh, keep /data/cache/liveboot.loader.log and
+  /data/cache/liveboot.crash.log for troubleshooting
+- Added action.sh: KernelSU/APatch users can preview the animation from the
+  module action button without rebooting
+
 ## v6.0.1 *(Thanks to [EmilienCourt](https://github.com/EmilienCourt))*
 - Fixed Android 16 support
 

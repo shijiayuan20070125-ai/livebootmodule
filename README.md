@@ -9,7 +9,26 @@ Preview: https://www.youtube.com/watch?v=N0tqzVWxpJk
 
 ## Supported devices & ROMs
 
-It has been successfully tested on many Android 16, 15, 14, 13 and 12 based ROMs. Should work all rooted devices via Magisk, KernelSU and APatch.
+It has been successfully tested on many Android 17, 16, 15, 14, 13 and 12 based ROMs. Should work all rooted devices via Magisk, KernelSU and APatch.
+
+## Test without rebooting
+
+KernelSU / APatch users can press the module **action** button: it runs the
+animation for about 5 seconds on top of the current screen. Logs are written to
+`/data/cache/liveboot.loader.log` and `/data/cache/liveboot.diag.log`.
+
+## Troubleshooting
+
+- `/data/cache/liveboot.loader.log` - what the boot script did (SurfaceFlinger
+  wait, app_process used, return code)
+- `/data/cache/liveboot.diag.log` - what the animation did (surface size, first
+  log lines, boot signal, exceptions)
+- `/data/cache/liveboot.crash.log` - copy of the crash logcat buffer taken
+  30 seconds after the animation started
+
+If the screen stays black on a HyperOS/MIUI ROM, the animation process probably
+crashed while resolving the system font; v6.1.0 falls back to a built-in bitmap
+font in that case.
 
 ## Download
 

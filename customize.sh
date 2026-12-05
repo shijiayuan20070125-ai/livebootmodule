@@ -1,3 +1,5 @@
+#!/system/bin/sh
+# LiveBoot module installer
 
 ui_print "- Getting screen size"
 
@@ -10,7 +12,7 @@ else    width=1080 height=1920
 fi
 
 ui_print "  - $width x $height"
-
+ui_print "  - Android SDK $(getprop ro.build.version.sdk)"
 
 ui_print "- Generating config file"
 
@@ -45,6 +47,7 @@ done
 ui_print "- Setting file permissions"
 
 set_perm "$MODPATH/loader.sh" 0 0 0755
+set_perm "$MODPATH/action.sh" 0 0 0755
 set_perm "$MODPATH/config" 0 0 0644
 set_perm "$MODPATH/libdaemonize.so" 0 0 0755
 set_perm "$MODPATH/liveboot.apk" 0 0 0644
